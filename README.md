@@ -11,7 +11,17 @@ Adaptado do projeto StockFlow (gerenciamento de estoque genérico) para o tema c
 
 ## Fotos de exemplo
 
-A pasta `public/img/` tem as cópias locais das fotos dos itens de exemplo. A foto do pacote é a foto real da CHARPI Café (https://date-time-magic-09.lovable.app/); as fotos das bebidas são exemplos. No modo local, o sistema já abre com 5 itens de exemplo com foto. Como a conexão com o GitHub por aqui não aceita subir arquivo de imagem, o sistema usa os links das fotos na web — as cópias em `public/img/` servem de reserva e pro deploy no Firebase Hosting. Pra colocar as imagens dentro do repositório, dá pra subir pela página do GitHub (Add file > Upload files) ou com `git push` no teu PC. O guia simples de passos e apresentação está em [`APRESENTACAO.md`](APRESENTACAO.md).
+| Item | Foto | Preço |
+|---|---|---|
+| CHARPI Café 500g | <img src="https://date-time-magic-09.lovable.app/charpi/charpi-pacote.png" width="120" alt="Pacote CHARPI Café 500g"> | R$ 45,00* |
+| Café Espresso | <img src="https://api.rajrestro.com/media/dishes/espresso.webp" width="160" alt="Café Espresso"> | R$ 8,00 |
+| Cappuccino | <img src="https://cdn.prod.website-files.com/681494e33ae5ace0e69c94f8/6874fe0a0d6113e5314cf0ba_capuccino.jpg" width="160" alt="Cappuccino"> | R$ 12,00 |
+| Café Latte | <img src="https://vdc01-cdnv2.akinsoft.com.tr/qrmenu-storage/b9e3fec8-b322-4016-9abc-bf0cb447d692.jpg" width="160" alt="Café Latte"> | R$ 12,00 |
+| Café Coado | <img src="https://images.squarespace-cdn.com/content/v1/63b6137df8b2930293ac10c0/205cc48e-aab2-48c5-9c08-6e55ae3afc73/front-view-cup-coffee-wooden-table.jpg?format=2500w" width="160" alt="Café Coado"> | R$ 7,00 |
+
+\* O preço do pacote CHARPI é só um exemplo: o site não publica preço ("A CONFIRMAR").
+
+A pasta `public/img/` tem as cópias locais das fotos dos itens de exemplo. A foto do pacote é a foto real da CHARPI Café (https://date-time-magic-09.lovable.app/); as fotos das bebidas são exemplos. No modo local, o sistema já abre com esses 5 itens com foto. Como a conexão com o GitHub por aqui não aceita subir arquivo de imagem, o sistema usa os links das fotos na web — as cópias em `public/img/` servem de reserva e pro deploy no Firebase Hosting. Pra colocar as imagens dentro do repositório, dá pra subir pela página do GitHub (Add file > Upload files) ou com `git push` no teu PC. O guia simples de passos e apresentação está em [`APRESENTACAO.md`](APRESENTACAO.md).
 
 ## Comandos
 
