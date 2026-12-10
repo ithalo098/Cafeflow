@@ -9,6 +9,10 @@ Adaptado do projeto StockFlow (gerenciamento de estoque genérico) para o tema c
 - **Com Firebase configurado** (`public/firebase-config.js` preenchido): login por e-mail/senha e dados no Cloud Firestore, isolados por usuário. É o modo oficial do trabalho.
 - **Sem Firebase configurado**: o sistema entra sozinho no **modo local** — sem login, os itens ficam salvos no navegador (localStorage, chave `cafeflow-items`). Serve pra testar e apresentar sem configurar nada; os dados ficam só naquele navegador e não migram sozinhos pra nuvem depois.
 
+## Fotos de exemplo
+
+A pasta `public/img/` tem as fotos dos itens de exemplo. A foto do pacote é a foto real da CHARPI Café (https://date-time-magic-09.lovable.app/); as fotos das bebidas são exemplos. No modo local, o sistema já abre com 5 itens de exemplo com foto. O guia simples de passos e apresentação está em [`APRESENTACAO.md`](APRESENTACAO.md).
+
 ## Comandos
 
 A pasta [`comandos/`](comandos/) ensina todos os comandos do projeto: Git, execução local e Firebase.
