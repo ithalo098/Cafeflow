@@ -11,7 +11,7 @@ Adaptado do projeto StockFlow (gerenciamento de estoque genérico) para o tema c
 
 ## Fotos de exemplo
 
-A pasta `public/img/` tem as fotos dos itens de exemplo. A foto do pacote é a foto real da CHARPI Café (https://date-time-magic-09.lovable.app/); as fotos das bebidas são exemplos. No modo local, o sistema já abre com 5 itens de exemplo com foto. O guia simples de passos e apresentação está em [`APRESENTACAO.md`](APRESENTACAO.md).
+A pasta `public/img/` tem as cópias locais das fotos dos itens de exemplo. A foto do pacote é a foto real da CHARPI Café (https://date-time-magic-09.lovable.app/); as fotos das bebidas são exemplos. No modo local, o sistema já abre com 5 itens de exemplo com foto. Como a conexão com o GitHub por aqui não aceita subir arquivo de imagem, o sistema usa os links das fotos na web — as cópias em `public/img/` servem de reserva e pro deploy no Firebase Hosting. Pra colocar as imagens dentro do repositório, dá pra subir pela página do GitHub (Add file > Upload files) ou com `git push` no teu PC. O guia simples de passos e apresentação está em [`APRESENTACAO.md`](APRESENTACAO.md).
 
 ## Comandos
 

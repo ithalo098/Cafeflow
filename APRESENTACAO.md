@@ -6,7 +6,7 @@ Sistema de cafeteria de exemplo, usando a CHARPI Café como referência: https:/
 
 O CaféFlow gerencia o cardápio e o estoque de uma cafeteria: cadastro de itens com foto, busca, edição, exclusão e indicadores de estoque. Feito com HTML, CSS, JavaScript e Firebase.
 
-Um aviso honesto: a CHARPI não é uma cafeteria com mesas — ela vende o café em pacote de 500 g pra levar pra casa. A foto do pacote é a foto real do site deles. As fotos das bebidas são só exemplos. O preço do pacote no site tá como "A CONFIRMAR", então o R$ 45,00 que aparece no sistema é só um valor de exemplo: troca pelo preço real.
+Um aviso honesto: a CHARPI não é uma cafeteria com mesas — ela vende o café em pacote de 500 g pra levar pra casa. A foto do pacote é a foto real do site deles. As fotos das bebidas são só exemplos. O preço do pacote no site tá como "A CONFIRMAR", então o R$ 45,00 que aparece no sistema é só um valor de exemplo: troca pelo preço real. As fotos aparecem pelos links na web, e as cópias locais ficam na pasta `public/img/`.
 
 ## Passos pra rodar
 
