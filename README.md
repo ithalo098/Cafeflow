@@ -1,0 +1,73 @@
+# CaféFlow — Sistema de Cafeteria (SaaS acadêmico)
+
+Sistema web para gerenciar o cardápio e o estoque de uma cafeteria. Cada usuário cria sua conta e administra seus próprios itens. Front-end em HTML, CSS e JavaScript; Firebase Authentication para login; Cloud Firestore para os dados; Firebase Hosting para o deploy.
+
+Adaptado do projeto StockFlow (gerenciamento de estoque genérico) para o tema cafeteria: itens do cardápio, categorias de cafeteria (Cafés, Bebidas, Salgados, Doces e Bolos, Lanches) e visual em tons de café.
+
+## Banco de dados: Firebase e modo local
+
+- **Com Firebase configurado** (`public/firebase-config.js` preenchido): login por e-mail/senha e dados no Cloud Firestore, isolados por usuário. É o modo oficial do trabalho.
+- **Sem Firebase configurado**: o sistema entra sozinho no **modo local** — sem login, os itens ficam salvos no navegador (localStorage, chave `cafeflow-items`). Serve pra testar e apresentar sem configurar nada; os dados ficam só naquele navegador e não migram sozinhos pra nuvem depois.
+
+## Comandos
+
+A pasta [`comandos/`](comandos/) ensina todos os comandos do projeto: Git, execução local e Firebase.
+
+## O que o sistema faz
+
+- Criar conta com e-mail e senha, entrar e sair.
+- Cadastrar item com nome, categoria, quantidade e preço unitário.
+- Listar e pesquisar itens por nome ou categoria.
+- Editar item existente.
+- Excluir item mediante confirmação.
+- Mostrar indicadores: itens no cardápio, unidades em estoque, itens com estoque baixo (até 5 unidades) e valor total (quantidade × preço).
+- Manter os dados após recarregar a página.
+- Impedir que uma conta acesse os itens de outra (isolamento por usuário, garantido pelas regras do Firestore).
+
+Exemplos de itens: Café Espresso (Cafés, R$ 8,00), Pão de Queijo (Salgados, R$ 6,50), Bolo de Cenoura (Doces e Bolos, R$ 12,00), Suco Natural (Bebidas, R$ 10,00).
+
+## Estrutura
+
+```text
+cafeflow/
+  public/
+    index.html
+    style.css
+    app.js
+    firebase-config.js
+  firestore.rules
+  firebase.json
+  .gitignore
+  README.md
+```
+
+Banco: `users/{uid}/items/{itemId}`. Exemplo de documento:
+
+```json
+{"name":"Café Espresso","category":"Cafés","quantity":20,"price":8.00}
+```
+
+## Configuração (obrigatória)
+
+1. Crie um projeto em https://console.firebase.google.com/ e registre um aplicativo Web.
+2. Copie o objeto de configuração Web para `public/firebase-config.js`. Não use chaves privadas de contas de serviço.
+3. Em Authentication, habilite E-mail/senha. Em Firestore Database, crie o banco em modo produção.
+4. Em Firestore > Rules, cole as regras de `firestore.rules` e publique (ou publique com a CLI na etapa de deploy).
+5. Instale Node.js LTS e execute `npm install -g firebase-tools`, `firebase login` e `firebase use --add` na pasta do projeto.
+6. Execute `firebase deploy --only firestore:rules,hosting`. Abra a URL de Hosting retornada. Se necessário, adicione o domínio em Authentication > Settings > Authorized domains.
+7. Para rodar localmente, execute `python -m http.server 8000 --directory public` e acesse http://localhost:8000. Não abra o HTML direto via file://, pois o projeto usa módulos JavaScript. Autorize localhost no Firebase se necessário.
+
+## GitHub
+
+```bash
+git remote add origin https://github.com/SEU-USUARIO/cafeflow.git
+git push -u origin main
+```
+
+## Testes manuais após configuração
+
+Crie duas contas, cadastre um item (ex.: Café Espresso, 20 unidades, R$ 8,00), pesquise, edite a quantidade para 3 (deve entrar em estoque baixo), recarregue a página, exclua e confirme que a segunda conta não vê os itens da primeira. Confira os totais e teste no celular. O projeto não foi testado contra uma instância Firebase real — o Firebase ainda precisa ser configurado com dados reais.
+
+## Apresentação sugerida
+
+“Desenvolvemos o CaféFlow, um SaaS de gerenciamento de cafeteria. O front-end foi construído com HTML, CSS e JavaScript. Utilizamos Firebase Authentication para login, Cloud Firestore para persistência dos dados e regras de segurança para separar os usuários. O sistema implementa CRUD de itens do cardápio e indicadores de estoque. O código é versionado no GitHub e a publicação é realizada pelo Firebase Hosting.”
