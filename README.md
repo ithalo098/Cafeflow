@@ -1,13 +1,43 @@
-# CaféFlow — Sistema de Cafeteria (SaaS acadêmico)
+# CaféFlow
 
-Sistema web para gerenciar o cardápio e o estoque de uma cafeteria. Cada usuário cria sua conta e administra seus próprios itens. Front-end em HTML, CSS e JavaScript; Firebase Authentication para login; Cloud Firestore para os dados; Firebase Hosting para o deploy.
+Sistema pra cuidar de uma cafeteria. Cardápio, estoque, login. Tudo no navegador.
 
-Adaptado do projeto StockFlow (gerenciamento de estoque genérico) para o tema cafeteria: itens do cardápio, categorias de cafeteria (Cafés, Bebidas, Salgados, Doces e Bolos, Lanches) e visual em tons de café.
+HTML, CSS, JavaScript e Firebase. Antes era o StockFlow, de estoque genérico. Mudei pra cafeteria.
 
-## Banco de dados: Firebase e modo local
+## O que faz
 
-- **Com Firebase configurado** (`public/firebase-config.js` preenchido): login por e-mail/senha e dados no Cloud Firestore, isolados por usuário. É o modo oficial do trabalho.
-- **Sem Firebase configurado**: o sistema entra sozinho no **modo local** — sem login, os itens ficam salvos no navegador (localStorage, chave `cafeflow-items`). Serve pra testar e apresentar sem configurar nada; os dados ficam só naquele navegador e não migram sozinhos pra nuvem depois.
+- Cria conta, entra e sai.
+- Cadastra item com nome, categoria, quantidade e preço.
+- Pesquisa por nome ou categoria.
+- Edita e exclui.
+- Mostra quantos itens tem, quantas unidades, o que tá com estoque baixo (5 ou menos) e o valor total.
+- Uma conta não vê os itens da outra.
+
+## Como roda
+
+```bash
+git clone https://github.com/ithalo098/Cafeflow.git
+cd Cafeflow
+python -m http.server 8000 --directory public
+```
+
+Abre http://localhost:8000. Não abre o `index.html` direto, não funciona. Pra parar: `Ctrl+C`.
+
+## Banco
+
+Tem dois jeitos.
+
+**Firebase (nuvem):** preenche o `public/firebase-config.js` com os dados do teu app Web. Aí tem login e os dados ficam na nuvem. É o jeito certo pro trabalho.
+
+**Local:** se o config tiver vazio, abre direto sem login e salva no navegador. Serve pra testar. Os dados ficam só nesse navegador, não vai pra nuvem.
+
+O banco fica em `users/{uid}/items/{itemId}`. Cada usuário só vê os seus itens. As regras tão em `firestore.rules`.
+
+Exemplo de item:
+
+```json
+{"name":"Café Espresso","category":"Cafés","quantity":20,"price":8.00}
+```
 
 ## Fotos de exemplo
 
@@ -19,28 +49,11 @@ Adaptado do projeto StockFlow (gerenciamento de estoque genérico) para o tema c
 | Café Latte | <img src="https://vdc01-cdnv2.akinsoft.com.tr/qrmenu-storage/b9e3fec8-b322-4016-9abc-bf0cb447d692.jpg" width="160" alt="Café Latte"> | R$ 12,00 |
 | Café Coado | <img src="https://images.squarespace-cdn.com/content/v1/63b6137df8b2930293ac10c0/205cc48e-aab2-48c5-9c08-6e55ae3afc73/front-view-cup-coffee-wooden-table.jpg?format=2500w" width="160" alt="Café Coado"> | R$ 7,00 |
 
-\* O preço do pacote CHARPI é só um exemplo: o site não publica preço ("A CONFIRMAR").
+\* O preço do pacote CHARPI é só exemplo. O site não mostra preço.
 
-A pasta `public/img/` tem as cópias locais das fotos dos itens de exemplo. A foto do pacote é a foto real da CHARPI Café (https://date-time-magic-09.lovable.app/); as fotos das bebidas são exemplos. No modo local, o sistema já abre com esses 5 itens com foto. Como a conexão com o GitHub por aqui não aceita subir arquivo de imagem, o sistema usa os links das fotos na web — as cópias em `public/img/` servem de reserva e pro deploy no Firebase Hosting. Pra colocar as imagens dentro do repositório, dá pra subir pela página do GitHub (Add file > Upload files) ou com `git push` no teu PC. O guia simples de passos e apresentação está em [`APRESENTACAO.md`](APRESENTACAO.md).
+A foto do pacote é a foto real da CHARPI Café (https://date-time-magic-09.lovable.app/). As outras são só exemplos. No modo local o sistema já abre com esses 5 itens. As cópias das fotos ficam na pasta `public/img/`.
 
-## Comandos
-
-A pasta [`comandos/`](comandos/) ensina todos os comandos do projeto: Git, execução local e Firebase.
-
-## O que o sistema faz
-
-- Criar conta com e-mail e senha, entrar e sair.
-- Cadastrar item com nome, categoria, quantidade e preço unitário.
-- Listar e pesquisar itens por nome ou categoria.
-- Editar item existente.
-- Excluir item mediante confirmação.
-- Mostrar indicadores: itens no cardápio, unidades em estoque, itens com estoque baixo (até 5 unidades) e valor total (quantidade × preço).
-- Manter os dados após recarregar a página.
-- Impedir que uma conta acesse os itens de outra (isolamento por usuário, garantido pelas regras do Firestore).
-
-Exemplos de itens: Café Espresso (Cafés, R$ 8,00), Pão de Queijo (Salgados, R$ 6,50), Bolo de Cenoura (Doces e Bolos, R$ 12,00), Suco Natural (Bebidas, R$ 10,00).
-
-## Estrutura
+## Arquivos
 
 ```text
 cafeflow/
@@ -49,39 +62,43 @@ cafeflow/
     style.css
     app.js
     firebase-config.js
+    img/
+  comandos/
   firestore.rules
   firebase.json
-  .gitignore
   README.md
+  PROJETO-CAFETERIA.md
+  APRESENTACAO.md
 ```
 
-Banco: `users/{uid}/items/{itemId}`. Exemplo de documento:
+O documento completo do trabalho tá em `PROJETO-CAFETERIA.md`. Os passos e o que falar na apresentação tão em `APRESENTACAO.md`.
 
-```json
-{"name":"Café Espresso","category":"Cafés","quantity":20,"price":8.00}
-```
+## Comandos
 
-## Configuração (obrigatória)
+Tudo explicado na pasta [`comandos/`](comandos/): git, rodar local e Firebase.
 
-1. Crie um projeto em https://console.firebase.google.com/ e registre um aplicativo Web.
-2. Copie o objeto de configuração Web para `public/firebase-config.js`. Não use chaves privadas de contas de serviço.
-3. Em Authentication, habilite E-mail/senha. Em Firestore Database, crie o banco em modo produção.
-4. Em Firestore > Rules, cole as regras de `firestore.rules` e publique (ou publique com a CLI na etapa de deploy).
-5. Instale Node.js LTS e execute `npm install -g firebase-tools`, `firebase login` e `firebase use --add` na pasta do projeto.
-6. Execute `firebase deploy --only firestore:rules,hosting`. Abra a URL de Hosting retornada. Se necessário, adicione o domínio em Authentication > Settings > Authorized domains.
-7. Para rodar localmente, execute `python -m http.server 8000 --directory public` e acesse http://localhost:8000. Não abra o HTML direto via file://, pois o projeto usa módulos JavaScript. Autorize localhost no Firebase se necessário.
+## Firebase (pra configurar)
 
-## GitHub
+1. Cria o projeto em https://console.firebase.google.com/ e registra um app Web.
+2. Copia o `firebaseConfig` pra `public/firebase-config.js`. Não bota senha nem chave privada no GitHub.
+3. Em Authentication, habilita E-mail/senha.
+4. Em Firestore Database, cria o banco em modo produção.
+5. Em Firestore > Rules, cola o que tá em `firestore.rules` e publica.
+6. Pra publicar o site:
 
 ```bash
-git remote add origin https://github.com/SEU-USUARIO/cafeflow.git
-git push -u origin main
+npm install -g firebase-tools
+firebase login
+firebase use --add
+firebase deploy --only firestore:rules,hosting
 ```
 
-## Testes manuais após configuração
+A URL sai no final, normalmente `https://ID-DO-PROJETO.web.app`.
 
-Crie duas contas, cadastre um item (ex.: Café Espresso, 20 unidades, R$ 8,00), pesquise, edite a quantidade para 3 (deve entrar em estoque baixo), recarregue a página, exclua e confirme que a segunda conta não vê os itens da primeira. Confira os totais e teste no celular. O projeto não foi testado contra uma instância Firebase real — o Firebase ainda precisa ser configurado com dados reais.
+## Testes
 
-## Apresentação sugerida
+Cria duas contas, cadastra um item (Café Espresso, 20 unidades, R$ 8,00), pesquisa, muda a quantidade pra 3 (tem que entrar em estoque baixo), recarrega a página, exclui e confere que a segunda conta não vê os itens da primeira. Testa no celular também.
 
-“Desenvolvemos o CaféFlow, um SaaS de gerenciamento de cafeteria. O front-end foi construído com HTML, CSS e JavaScript. Utilizamos Firebase Authentication para login, Cloud Firestore para persistência dos dados e regras de segurança para separar os usuários. O sistema implementa CRUD de itens do cardápio e indicadores de estoque. O código é versionado no GitHub e a publicação é realizada pelo Firebase Hosting.”
+## Pra falar na apresentação
+
+> Desenvolvemos o CaféFlow, um sistema de gerenciamento de cafeteria. O front-end foi feito com HTML, CSS e JavaScript. Usamos Firebase Authentication pro login, Cloud Firestore pra guardar os dados e regras de segurança pra cada usuário ver só os seus itens. O sistema tem CRUD de itens do cardápio com foto e indicadores de estoque. Sem Firebase, ele funciona no modo local, salvando no navegador. O código tá versionado no GitHub e a publicação é feita pelo Firebase Hosting.
